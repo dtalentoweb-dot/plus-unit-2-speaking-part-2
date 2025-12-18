@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Describing a Picture</title>
+<title>Picture Description Final Interactive</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
 
   body {
-    background-color: #f4f7f6;
+    background-color: #eef2f3;
     font-family: 'Poppins', sans-serif;
     display: flex;
     justify-content: center;
@@ -17,109 +17,148 @@
     margin: 0;
   }
 
-  /* LAYOUT DE REJILLA (GRID) */
   .diagram-container {
     display: grid;
-    grid-template-columns: 140px 320px 140px; /* Columna Izq, Centro, Der */
-    grid-template-rows: 80px 320px 80px;      /* Fila Arriba, Centro, Abajo */
-    gap: 10px;
+    grid-template-columns: 130px 400px 130px;
+    grid-template-rows: 60px 350px 60px;
+    gap: 15px;
     align-items: center;
     justify-items: center;
   }
 
-  /* ESTILOS DE ETIQUETAS EXTERNAS */
+  /* ETIQUETAS EXTERNAS */
   .label-box {
     background: white;
-    padding: 10px 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    font-weight: 600;
-    color: #333;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: #555;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    font-size: 0.8em;
+    text-transform: uppercase;
     display: flex;
     align-items: center;
     gap: 10px;
-    border: 1px solid #e0e0e0;
-    transition: transform 0.2s;
-    font-size: 0.9em;
-    text-transform: uppercase;
+    border: 2px solid white;
+    transition: 0.2s;
+    cursor: default;
   }
+  
+  .label-box:hover { border-color: #3498db; color: #3498db; transform: scale(1.05); }
 
-  .label-box:hover {
-    transform: scale(1.05);
-    border-color: #667eea;
-    color: #667eea;
-  }
+  .pos-top { grid-column: 2; grid-row: 1; flex-direction: column-reverse; }
+  .pos-bottom { grid-column: 2; grid-row: 3; flex-direction: column; }
+  .pos-left { grid-column: 1; grid-row: 2; flex-direction: row-reverse; }
+  .pos-right { grid-column: 3; grid-row: 2; }
 
-  /* FLECHAS DECORATIVAS */
-  .arrow {
-    font-size: 1.5em;
-    color: #667eea;
-  }
-
-  /* POSICIONAMIENTO EN LA REJILLA */
-  .pos-top { grid-column: 2; grid-row: 1; flex-direction: column-reverse; } /* At the top */
-  .pos-bottom { grid-column: 2; grid-row: 3; flex-direction: column; } /* At the bottom */
-  .pos-left { grid-column: 1; grid-row: 2; flex-direction: row-reverse; } /* On the left */
-  .pos-right { grid-column: 3; grid-row: 2; } /* On the right */
-
-  /* CAJA CENTRAL (LA IMAGEN) */
+  /* MARCO DE LA FOTO */
   .picture-frame {
     grid-column: 2;
     grid-row: 2;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%); /* Azul cielo suave */
-    border: 4px solid #333;
-    border-radius: 4px;
+    background: linear-gradient(to bottom, #87CEFA 0%, #E0F7FA 60%, #7CFC00 60%, #228B22 100%);
+    border: 6px solid #2c3e50;
+    border-radius: 8px;
     position: relative;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
     overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
   }
 
-  /* ETIQUETAS INTERNAS */
-  .inner-label {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 8px 12px;
+  /* --- ETIQUETAS INTERNAS (Estilo unificado) --- */
+  .inner-tag {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 4px 12px;
     border-radius: 4px;
-    font-size: 0.85em;
-    color: #2d3436;
-    font-weight: 600;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transform: translate(-50%, -50%);
-    left: 50%; /* Centrado horizontal por defecto */
-    border: 1px dashed #333;
+    font-size: 0.75em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #2c3e50;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: inline-block;
+    z-index: 10;
   }
 
-  /* UBICACIÓN ESPECÍFICA INTERNA */
-  .in-background {
-    top: 20%;
-    border-color: #0984e3;
-    color: #0984e3;
-  }
+  /* --- CAPAS (Layers) --- */
 
-  .in-middle {
-    top: 50%;
-    border-color: #d63031;
-    color: #d63031;
-  }
-
-  .in-foreground {
-    top: 80%;
-    border-color: #00b894;
-    color: #00b894;
-  }
-
-  /* LÍNEA DIVISORIA SUTIL (Horizonte) */
-  .horizon-line {
+  /* 1. BACKGROUND (Arriba del todo) */
+  .layer-bg {
     position: absolute;
-    top: 40%;
-    left: 0;
+    top: 5%;
     width: 100%;
-    height: 1px;
-    background: rgba(255,255,255,0.4);
-    z-index: 0;
+    text-align: center;
+    opacity: 0.7; /* Efecto lejanía inicial */
+    /* NUEVO: Transición y cursor */
+    transition: all 0.3s ease;
+    cursor: pointer;
   }
+  /* NUEVO: Efecto Hover Background */
+  .layer-bg:hover {
+    opacity: 1; /* Se ilumina */
+    transform: scale(1.05); /* Crece un poco */
+  }
+
+  .visual-bg { font-size: 3em; line-height: 1; margin-bottom: 5px; }
+
+  /* 2. MIDDLE (Centro) */
+  .layer-mid {
+    position: absolute;
+    top: 32%;
+    width: 100%;
+    text-align: center;
+    /* NUEVO: Transición y cursor */
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  /* NUEVO: Efecto Hover Middle */
+  .layer-mid:hover {
+    transform: scale(1.08); /* Crece y destaca */
+  }
+
+  .visual-mid { 
+    font-size: 5em; 
+    line-height: 1; 
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+    margin-bottom: -10px;
+  }
+
+  /* 3. FOREGROUND (Abajo del todo) */
+  .layer-fore {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    /* NUEVO: Transición y cursor */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 5;
+  }
+  /* NUEVO: Efecto Hover Foreground */
+  .layer-fore:hover {
+     /* Crece y se eleva ligeramente para sensación 3D */
+    transform: scale(1.05) translateY(-10px);
+  }
+
+  .fore-container {
+    position: relative;
+    display: inline-block;
+  }
+  .visual-fore { 
+    font-size: 5.5em; 
+    line-height: 0.7;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+  }
+  
+  .tag-fore {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .arrow { color: #3498db; font-size: 1.2em; }
 
 </style>
 </head>
@@ -128,31 +167,40 @@
   <div class="diagram-container">
     
     <div class="label-box pos-top">
-      <span>At the top</span>
-      <span class="arrow">⬆️</span>
+      <span>At the top</span> <span class="arrow">⬆️</span>
     </div>
 
     <div class="label-box pos-left">
-      <span>On the left</span>
-      <span class="arrow">⬅️</span>
+      <span>On the left</span> <span class="arrow">⬅️</span>
     </div>
 
     <div class="picture-frame">
-      <div class="horizon-line"></div>
       
-      <div class="inner-label in-background">In the background</div>
-      <div class="inner-label in-middle">In the middle</div>
-      <div class="inner-label in-foreground">In the foreground</div>
+      <div class="layer-bg">
+        <div class="visual-bg">☁️ 🦅 ☁️</div>
+        <div class="inner-tag">In the background</div>
+      </div>
+
+      <div class="layer-mid">
+        <div class="inner-tag" style="margin-bottom: 5px;">In the middle</div>
+        <div class="visual-mid">🏠</div>
+      </div>
+
+      <div class="layer-fore">
+        <div class="fore-container">
+          <div class="inner-tag tag-fore">In the foreground</div>
+          <div class="visual-fore">🌻🚧🌻</div>
+        </div>
+      </div>
+
     </div>
 
     <div class="label-box pos-right">
-      <span class="arrow">➡️</span>
-      <span>On the right</span>
+      <span class="arrow">➡️</span> <span>On the right</span>
     </div>
 
     <div class="label-box pos-bottom">
-      <span class="arrow">⬇️</span>
-      <span>At the bottom</span>
+      <span class="arrow">⬇️</span> <span>At the bottom</span>
     </div>
 
   </div>

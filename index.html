@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describing a Picture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    background-color: #f4f7f6;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  /* LAYOUT DE REJILLA (GRID) */
+  .diagram-container {
+    display: grid;
+    grid-template-columns: 140px 320px 140px; /* Columna Izq, Centro, Der */
+    grid-template-rows: 80px 320px 80px;      /* Fila Arriba, Centro, Abajo */
+    gap: 10px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  /* ESTILOS DE ETIQUETAS EXTERNAS */
+  .label-box {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e0e0e0;
+    transition: transform 0.2s;
+    font-size: 0.9em;
+    text-transform: uppercase;
+  }
+
+  .label-box:hover {
+    transform: scale(1.05);
+    border-color: #667eea;
+    color: #667eea;
+  }
+
+  /* FLECHAS DECORATIVAS */
+  .arrow {
+    font-size: 1.5em;
+    color: #667eea;
+  }
+
+  /* POSICIONAMIENTO EN LA REJILLA */
+  .pos-top { grid-column: 2; grid-row: 1; flex-direction: column-reverse; } /* At the top */
+  .pos-bottom { grid-column: 2; grid-row: 3; flex-direction: column; } /* At the bottom */
+  .pos-left { grid-column: 1; grid-row: 2; flex-direction: row-reverse; } /* On the left */
+  .pos-right { grid-column: 3; grid-row: 2; } /* On the right */
+
+  /* CAJA CENTRAL (LA IMAGEN) */
+  .picture-frame {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%); /* Azul cielo suave */
+    border: 4px solid #333;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  /* ETIQUETAS INTERNAS */
+  .inner-label {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: #2d3436;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transform: translate(-50%, -50%);
+    left: 50%; /* Centrado horizontal por defecto */
+    border: 1px dashed #333;
+  }
+
+  /* UBICACIÓN ESPECÍFICA INTERNA */
+  .in-background {
+    top: 20%;
+    border-color: #0984e3;
+    color: #0984e3;
+  }
+
+  .in-middle {
+    top: 50%;
+    border-color: #d63031;
+    color: #d63031;
+  }
+
+  .in-foreground {
+    top: 80%;
+    border-color: #00b894;
+    color: #00b894;
+  }
+
+  /* LÍNEA DIVISORIA SUTIL (Horizonte) */
+  .horizon-line {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    z-index: 0;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    
+    <div class="label-box pos-top">
+      <span>At the top</span>
+      <span class="arrow">⬆️</span>
+    </div>
+
+    <div class="label-box pos-left">
+      <span>On the left</span>
+      <span class="arrow">⬅️</span>
+    </div>
+
+    <div class="picture-frame">
+      <div class="horizon-line"></div>
+      
+      <div class="inner-label in-background">In the background</div>
+      <div class="inner-label in-middle">In the middle</div>
+      <div class="inner-label in-foreground">In the foreground</div>
+    </div>
+
+    <div class="label-box pos-right">
+      <span class="arrow">➡️</span>
+      <span>On the right</span>
+    </div>
+
+    <div class="label-box pos-bottom">
+      <span class="arrow">⬇️</span>
+      <span>At the bottom</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
